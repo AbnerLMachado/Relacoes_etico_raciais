@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relações Étnico-Raciais e Afrodescendência - Plataforma de Estudos</title>
+    <style>
+        :root {
+            --primary: #5c2c16; /* Tom terroso/marrom escuro representando raízes e história */
+            --secondary: #8c471c; /* Tom terroso mais claro */
+            --accent: #d97736; /* Ocre/Cobre */
+            --bg-color: #faf7f2; /* Fundo off-white para leitura confortável */
+            --card-bg: #ffffff;
+            --text-main: #2b2b2b;
+            --text-muted: #5e5e5e;
+            --success: #2d6a4f;
+            --success-bg: #d8f3e6;
+            --danger: #9b2226;
+            --danger-bg: #fde2e4;
+            --border: #e0d8c8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            border-bottom: 5px solid var(--accent);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #f1e3d3;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            padding: 1.2rem 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        nav button:hover {
+            color: var(--secondary);
+        }
+
+        nav button.active {
+            color: var(--primary);
+            border-bottom-color: var(--accent);
+        }
+
+        main {
+            max-width: 950px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .tab-content {
+            display: none;
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Tipografia do Resumo */
+        h2 { color: var(--primary); border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; margin-top: 2rem; margin-bottom: 1.5rem; font-size: 1.8rem; }
+        h2:first-child { margin-top: 0; }
+        h3 { color: var(--secondary); margin: 1.5rem 0 0.8rem; font-size: 1.3rem; border-left: 4px solid var(--accent); padding-left: 10px;}
+        p { margin-bottom: 1rem; text-align: justify; }
+        ul { margin-left: 2rem; margin-bottom: 1.5rem; }
+        li { margin-bottom: 0.5rem; }
+        .highlight { font-weight: bold; color: var(--primary); background-color: #fcefe6; padding: 0 4px; border-radius: 3px; }
+        .law-box { background-color: #f4f1ea; border-left: 4px solid var(--primary); padding: 1rem; margin-bottom: 1.5rem; border-radius: 0 4px 4px 0; font-style: italic; }
+
+        /* Estilos do Simulado */
+        .score-panel {
+            display: flex;
+            justify-content: space-between;
+            background: var(--card-bg);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            position: sticky;
+            top: 65px;
+            z-index: 90;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .score-panel span.correct-count { color: var(--success); }
+        .score-panel span.incorrect-count { color: var(--danger); }
+
+        .question-card {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.8rem;
+            margin-bottom: 2rem;
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            white-space: pre-line;
+            color: #1a1a1a;
+        }
+
+        /* Estilo para simular Charges/Imagens */
+        .image-placeholder {
+            background-color: #eef0f2;
+            border: 2px dashed #b0b8c1;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 6px;
+            text-align: center;
+            color: #4a5568;
+            font-style: italic;
+            position: relative;
+        }
+        .image-placeholder::before {
+            content: '📷 Charge / Gráfico';
+            display: block;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #2d3748;
+            font-style: normal;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .opt-btn {
+            text-align: left;
+            padding: 1rem 1.2rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #fcfcfc;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-main);
+            line-height: 1.4;
+        }
+
+        .opt-btn:hover:not(:disabled) {
+            background: #fdf5ef;
+            border-color: var(--accent);
+        }
+
+        .opt-btn:disabled { cursor: default; }
+
+        .opt-btn.correct {
+            background-color: var(--success-bg);
+            border-color: var(--success);
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .opt-btn.wrong {
+            background-color: var(--danger-bg);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .feedback {
+            margin-top: 1.2rem;
+            font-weight: 500;
+            display: none;
+            padding: 1rem;
+            border-radius: 6px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 600px) {
+            nav button { padding: 1rem; font-size: 0.95rem; flex: 1; text-align: center; }
+            .tab-content { padding: 1.5rem; }
+            header h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Relações Étnico-Raciais e Afrodescendência</h1>
+        <p>Revisão Aprofundada & Simulado com 40 Questões</p>
+    </header>
+
+    <nav>
+        <button class="tab-link active" onclick="openTab('resumo', this)">Resumo Esquematizado</button>
+        <button class="tab-link" onclick="openTab('simulado', this)">Simulado Completo (40Q)</button>
+    </nav>
+
+    <main>
+        <section id="resumo" class="tab-content active">
+            
+            <h2>1. Contexto Histórico e Ideológico</h2>
+            
+            <h3>1.1. O Projeto Nacional de Branqueamento e a Eugenia</h3>
+            <p>Após a abolição da escravatura (1888) e o advento da República (1889), o Estado brasileiro precisava lidar com a grande massa de negros livres. Fortemente influenciado pelas teorias raciais europeias do século XIX (Darwinismo Social e <span class="highlight">Eugenia</span>), o Brasil adotou o <strong>projeto de branqueamento</strong>. A elite política e intelectual (ex: Nina Rodrigues, Sílvio Romero) acreditava que a miscigenação degeneraria o país, e a solução seria "limpar o sangue" através do estímulo massivo à imigração europeia.</p>
+
+            <h3>1.2. O Mito da Democracia Racial</h3>
+            <p>Na década de 1930, <strong>Gilberto Freyre</strong> lança "Casa-Grande & Senzala". Ele reinterpreta a miscigenação, antes vista como defeito, como um traço positivo e singular do brasileiro, fruto de uma "colonização mais branda" pelos portugueses. Ocorre que essa visão criou o <span class="highlight">Mito da Democracia Racial</span>: a falsa crença de que no Brasil as raças vivem em perfeita harmonia e de que não há racismo. Esse mito foi altamente prejudicial, pois invisibilizou o racismo estrutural, dificultando a implementação de políticas públicas de reparação (ações afirmativas) por décadas.</p>
+
+            <h2>2. O Combate ao Racismo no Ordenamento Jurídico</h2>
+            
+            <p>A visão jurídica é fundamental para a matéria. As leis brasileiras muitas vezes não refletem a realidade social, mas são ferramentas de cobrança. Os principais diplomas legais que ancoram as questões são:</p>
+
+            <div class="law-box">
+                <strong>Constituição Federal de 1988 (Art. 5º, XLII):</strong> "A prática do racismo constitui crime inafiançável e imprescritível, sujeito à pena de reclusão, nos termos da lei".
+            </div>
+
+            <h3>2.1. As Leis de Diretrizes e Bases da Educação (LDB)</h3>
+            <ul>
+                <li><span class="highlight">Lei nº 10.639/2003:</span> Tornou <strong>obrigatório</strong> o ensino sobre História e Cultura Afro-Brasileira nas escolas (públicas e privadas). Seu foco é resgatar as contribuições dos negros nas áreas social, econômica e política.</li>
+                <li><span class="highlight">Lei nº 11.645/2008:</span> Ampliou a lei anterior para incluir, de forma obrigatória, a temática da <strong>História e Cultura Indígena</strong>.</li>
+            </ul>
+
+            <h3>2.2. Parecer CNE/CP 003/2004 e Estatuto da Igualdade Racial</h3>
+            <p>As Diretrizes Curriculares Nacionais para a Educação das Relações Étnico-Raciais (Parecer 003/2004) exigem a <span class="highlight">desconstrução da ideologia do branqueamento</span>, a eliminação de estereótipos raciais e a reeducação das relações entre negros e brancos.</p>
+            <p>O <strong>Estatuto da Igualdade Racial (Lei nº 12.288/2010)</strong> garante à população negra a efetivação da igualdade de oportunidades, a defesa de direitos individuais, coletivos e difusos e o combate à discriminação, consolidando a legalidade das ações afirmativas.</p>
+
+            <h2>3. Ações Afirmativas e Políticas de Reparação</h2>
+            <p>Ações afirmativas são medidas <strong>públicas ou privadas</strong>, de caráter temporário ou permanente, criadas para corrigir desigualdades raciais acumuladas. A principal representação no Brasil é o <strong>Sistema de Cotas</strong> nas universidades e concursos públicos. A justificativa para as cotas não fere a meritocracia; pelo contrário, o princípio da isonomia material no Direito impõe que "se trate os desiguais na medida de suas desigualdades" para garantir um ponto de partida justo.</p>
+
+            <h2>4. A Pedagogia da Exclusão e a Identidade Negra</h2>
+            
+            <h3>4.1. Representação do Negro na Literatura e Mídia</h3>
+            <p>A matéria foca criticamente na obra de <strong>Monteiro Lobato</strong> (período pós-abolicionista). Em livros como "Caçadas de Pedrinho", o negro é representado pela <em>Tia Nastácia</em>, associada à subserviência, crendices, medos irracionais e inferioridade intelectual (representação estereotipada da "boa negra" que serve aos brancos). A mídia televisiva perpetuou essas imagens reservando papéis de empregadas, motoristas e escravos aos atores negros.</p>
+
+            <h3>4.2. Africanidades Brasileiras</h3>
+            <p>O resgate das africanidades é a valorização das raízes civilizatórias que vieram da África, principalmente dos povos <strong>Bantus</strong> e <strong>Iorubás</strong> (frequentemente inferiorizados como primitivos pela narrativa eurocêntrica europeia). Eles trouxeram conhecimentos complexos de agricultura, mineração, música, religião e vocabulário.</p>
+
+        </section>
+
+        <section id="simulado" class="tab-content">
+            <div class="score-panel">
+                <span>Questões Restantes: <span id="q-total">40</span>/40</span>
+                <span class="correct-count">Acertos: <span id="q-correct">0</span></span>
+                <span class="incorrect-count">Erros: <span id="q-wrong">0</span></span>
+            </div>
+
+            <p style="margin-bottom: 2rem; color: var(--text-muted); font-size: 0.95rem;">
+                <strong>Instruções:</strong> Este simulado contém 40 questões formatadas nos exatos moldes exigidos nas avaliações (incluindo interpretação de imagens simuladas). O feedback construtivo aparecerá logo após cada resposta para guiar seu raciocínio.
+            </p>
+
+            <div id="quiz-box">
+                </div>
+        </section>
+    </main>
+
+    <script>
+        // Sistema de abas
+        function openTab(tabId, element) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-link').forEach(l => l.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            element.classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        // Banco de Questões (40 Questões Mescladas e Inéditas)
+        const questions = [
+            {
+                q: "1. O ano de 2011 foi definido como Ano Internacional dos Afrodescendentes pela Organização das Nações Unidas (ONU). Qual foi considerada uma das principais intenções para esse lançamento, segundo o secretário-geral das Nações Unidas?",
+                image: null,
+                options: [
+                    "Criar um estado independente para as populações da diáspora africana.",
+                    "Despertar, na comunidade internacional, o interesse em ampliar os direitos fundamentais aos afrodescendentes.",
+                    "Perdoar as dívidas econômicas dos países do continente africano.",
+                    "Impor o sistema de cotas a todos os países membros da ONU.",
+                    "Financiar obras literárias exclusivamente de autores negros na Europa."
+                ],
+                answer: 1,
+                reason: "Conforme abordado na Unidade I do questionário da matéria, a intenção da ONU foi sensibilizar a comunidade internacional para ampliar o reconhecimento dos direitos fundamentais e o combate ao racismo estrutural."
+            },
+            {
+                q: "2. O livro 'Casa-Grande & Senzala', de Gilberto Freyre, proporcionou um novo entendimento do processo de miscigenação no Brasil, desenvolvendo o conceito do mito da democracia racial, no qual:",
+                image: null,
+                options: [
+                    "a segregação seria uma política pública adequada para um país miscigenado.",
+                    "é confirmado o pensamento eugenista de que a miscigenação tornou o Brasil um país sem possibilidade de progresso.",
+                    "a democracia política e social garantiria a promoção da igualdade racial pela via econômica.",
+                    "negros e brancos teriam os mesmos direitos sociais formais, excluindo-se os índios.",
+                    "a miscigenação toma contornos positivos, com ênfase nas qualidades do povo brasileiro (romantizando a relação colonizador/escravizado)."
+                ],
+                answer: 4,
+                reason: "O Mito da Democracia Racial, inaugurado pelas teorias de Freyre, deu contornos positivos à miscigenação, contrapondo-se à Eugenia, porém criou a falsa ideia de que o Brasil não possuía conflitos ou preconceitos raciais."
+            },
+            {
+                q: "3. Dentre as iniciativas no âmbito do poder público para as ações afirmativas de inclusão social, insere-se a publicação das Diretrizes Curriculares Nacionais (Parecer 3/2004). O princípio da consciência política e histórica da diversidade deve conduzir a quais ações?\n\nI- Ao conhecimento e à valorização da história dos povos africanos e da cultura afro-brasileira na construção do país.\nII- À crítica das representações dos negros nos livros e materiais didáticos, bem como providências para corrigi-las.\nIII- Ao apoio incondicional das ideias veiculadas pela ideologia do branqueamento para integrar o negro.\nIV- À desconstrução do mito da democracia racial, que tanto mal faz à compreensão das desigualdades.",
+                image: null,
+                options: [
+                    "I, II e IV.",
+                    "I e III apenas.",
+                    "II, III e IV.",
+                    "I, II, III e IV.",
+                    "I e II apenas."
+                ],
+                answer: 0,
+                reason: "A afirmativa III é incorreta porque o objetivo das diretrizes é justamente DESCONSTRUIR a ideologia do branqueamento, e não apoiá-la."
+            },
+            {
+                q: "4. No Brasil, o ordenamento jurídico passou a tratar o racismo com extremo rigor penal a partir de um marco fundamental. Segundo a Constituição Federal de 1988 (Art. 5º, XLII), a prática do racismo constitui:",
+                image: null,
+                options: [
+                    "Crime afiançável e prescritível em 10 anos.",
+                    "Crime inafiançável e imprescritível, sujeito à pena de reclusão.",
+                    "Contravenção penal, sujeita à pena de detenção e multa.",
+                    "Infração administrativa, resolvida no âmbito do Ministério do Trabalho.",
+                    "Crime prescritível em 20 anos, mas inafiançável."
+                ],
+                answer: 1,
+                reason: "O racismo é considerado pela CF/88 como crime inafiançável (não cabe pagamento de fiança para responder em liberdade) e imprescritível (pode ser julgado a qualquer tempo, sem prazo de validade)."
+            },
+            {
+                q: "5. A Lei nº 10.639/2003 representou uma vitória histórica dos movimentos negros. Qual foi a principal alteração promovida por esta lei nas Leis de Diretrizes e Bases da Educação Nacional (LDB)?",
+                image: null,
+                options: [
+                    "Estabeleceu o sistema de cotas raciais em universidades federais.",
+                    "Tornou obrigatório o ensino de História e Cultura Afro-Brasileira nas escolas de ensino fundamental e médio.",
+                    "Proibiu o uso de obras de Monteiro Lobato nas escolas públicas.",
+                    "Criou o feriado nacional de Zumbi dos Palmares no dia 20 de novembro para todos os estados.",
+                    "Obrigou as empresas privadas a contratarem um percentual mínimo de 20% de afrodescendentes."
+                ],
+                answer: 1,
+                reason: "A Lei 10.639/03 alterou a LDB para tornar obrigatório o ensino da História e Cultura Afro-Brasileira, visando o resgate da contribuição do povo negro na formação nacional."
+            },
+            {
+                q: "6.",
+                image: "Charge: Em uma pista de atletismo para os 100m rasos, um homem branco encontra-se em uma pista completamente livre e reta. Ao lado, na pista de um homem negro, há muros altos, crocodilos, armadilhas de espinhos e cercas de arame farpado. Uma faixa acima diz 'LARGADA DA MERITOCRACIA'.",
+                options: [
+                    "A charge corrobora a tese do Darwinismo Social, mostrando a superioridade física natural de um grupo.",
+                    "A charge critica o conceito de meritocracia no Brasil, demonstrando que o ponto de partida e os obstáculos são desiguais devido ao racismo estrutural.",
+                    "A imagem comprova que a democracia racial no Brasil funciona, pois ambos os candidatos têm a oportunidade de correr na mesma pista.",
+                    "O autor sugere que o homem negro deve se esforçar menos, pois a legislação já garante sua vitória por meio de cotas.",
+                    "A charge ilustra a eugenia, propondo que obstáculos naturais purificam a espécie humana."
+                ],
+                answer: 1,
+                reason: "A charge é uma crítica clássica à meritocracia pura, que ignora as desigualdades históricas e o racismo estrutural. O homem negro enfrenta obstáculos socioeconômicos que não existem na trajetória do homem branco."
+            },
+            {
+                q: "7. Quando tratamos da formação do Brasil e da África, todas as afirmações são verdadeiras para a disciplina, EXCETO:",
+                image: null,
+                options: [
+                    "A África era habitada por povos 'primitivos' sem organização social, sendo responsabilidade da exploração portuguesa o movimento civilizador naquele continente.",
+                    "O Brasil foi a maior empresa colonial de Portugal baseada na exploração de matérias-primas e mão de obra escravizada.",
+                    "Civilizações bastante desenvolvidas, como os Iorubás, ocupavam o território africano antes da chegada dos europeus.",
+                    "As africanidades brasileiras são marcas profundas da cultura de matriz africana presentes no idioma, religião e costumes nacionais.",
+                    "A visão eurocêntrica da história tende a menosprezar a contribuição cultural dos povos africanos."
+                ],
+                answer: 0,
+                reason: "A alternativa A traz um ESTEREÓTIPO negativo clássico, amplamente rechaçado pela matéria. A África possuía impérios e civilizações complexas (Bantus, Iorubás, etc.), e o tráfico negreiro não foi uma 'missão civilizadora', mas um projeto econômico genocida."
+            },
+            {
+                q: "8. Após a Abolição (1888), a elite brasileira financiou e adotou o 'Projeto Nacional de Branqueamento'. Esse projeto baseava-se em teorias como o Darwinismo Social e a Eugenia. Qual era o principal objetivo prático desse projeto no Brasil?",
+                image: null,
+                options: [
+                    "Incentivar o casamento intra-racial entre os afrodescendentes para preservar sua cultura.",
+                    "Garantir a reforma agrária para os ex-escravizados, branqueando apenas a política.",
+                    "Promover e financiar a imigração europeia para diluir a carga genética negra e embranquecer a população em algumas gerações.",
+                    "Exportar a mão de obra negra livre de volta para o continente africano.",
+                    "Proibir legalmente qualquer tipo de miscigenação para manter as raças puras, como nos EUA."
+                ],
+                answer: 2,
+                reason: "O Brasil, diferentemente dos EUA (que segregou), adotou a ideologia de estimular a imigração branca europeia para misturar e 'clarear' a população progressivamente, acreditando que a miscigenação sob essa ótica 'salvaria' a nação da degeneração."
+            },
+            {
+                q: "9. Analise a seguinte citação: 'As cotas raciais não ferem a isonomia, mas sim a concretizam. Tratar igualmente os desiguais é aprofundar a desigualdade.'\nEssa afirmação justifica as Ações Afirmativas fundamentando-se no princípio da:",
+                image: null,
+                options: [
+                    "Isonomia Formal.",
+                    "Segregação Institucional.",
+                    "Isonomia Material (Equidade).",
+                    "Supremacia Constitucional Branca.",
+                    "Democracia Racial Absoluta."
+                ],
+                answer: 2,
+                reason: "No Direito e nas Ciências Sociais, a Isonomia Material (ou equidade Aristotélica) significa tratar os desiguais na medida de suas desigualdades. Como os negros sofreram desvantagens históricas, as cotas buscam equilibrar essa balança."
+            },
+            {
+                q: "10. Em 2008, a Lei 10.639 foi alterada pela Lei 11.645. Essa mudança teve como propósito legislativo e pedagógico:",
+                image: null,
+                options: [
+                    "Retirar a obrigatoriedade do ensino de história africana das escolas privadas.",
+                    "Incluir, além da cultura afro-brasileira, a obrigatoriedade do estudo da História e Cultura Indígena.",
+                    "Transformar o crime de racismo em injúria racial no Código Penal.",
+                    "Revogar o Estatuto da Igualdade Racial por inconstitucionalidade.",
+                    "Criar o sistema de cotas obrigatório na iniciativa privada mercantil."
+                ],
+                answer: 1,
+                reason: "A Lei 11.645/2008 ampliou a lei anterior (10.639) para incluir também a contribuição dos povos originários (indígenas) na matriz curricular obrigatória."
+            },
+            {
+                q: "11. 'Anjo Negro', peça de Nelson Rodrigues escrita em 1946, retrata Ismael, um homem negro que, para ascender socialmente, adota a 'ética branca' autoritária, casa-se com uma mulher branca e repudia sua própria cor. Esse comportamento do protagonista ilustra sociologicamente:",
+                image: null,
+                options: [
+                    "O orgulho das raízes africanas no Brasil colônia.",
+                    "A alienação racial e os efeitos psicológicos do projeto de branqueamento, onde o negro tenta se adequar ao opressor para ser aceito.",
+                    "A prova de que a democracia racial sempre funcionou na arte brasileira.",
+                    "A política de cotas em funcionamento nas artes cênicas do século XX.",
+                    "A consagração das africanidades na dramaturgia erudita."
+                ],
+                answer: 1,
+                reason: "Segundo os teóricos abordados na disciplina, a interiorização do racismo leva o indivíduo oprimido a tentar embranquecer-se (física ou socialmente) para fugir do estigma negativo associado à negritude."
+            },
+            {
+                q: "12.",
+                image: "Gráfico de Barras: Renda Média Mensal no Brasil. Homens Brancos: R$ 3.000. Mulheres Brancas: R$ 2.300. Homens Negros: R$ 1.700. Mulheres Negras: R$ 1.400.",
+                options: [
+                    "O gráfico demonstra a falácia da interseccionalidade no mercado de trabalho.",
+                    "Os dados provam que as ações afirmativas fracassaram e devem ser extintas.",
+                    "A imagem comprova que a desigualdade no Brasil é puramente de classe, não tendo a raça influência nos salários.",
+                    "O gráfico evidencia a Interseccionalidade: as mulheres negras sofrem opressão dupla (gênero e raça), ocupando a base da pirâmide salarial.",
+                    "Demonstra-se que o Mito da Democracia Racial é verdadeiro na esfera financeira."
+                ],
+                answer: 3,
+                reason: "A interseccionalidade estuda como diferentes eixos de opressão (ex: machismo e racismo) se cruzam. Mulheres negras, historicamente, sofrem os efeitos combinados de ambas as desigualdades."
+            },
+            {
+                q: "13. Monteiro Lobato é um autor muito debatido nas aulas de Relações Étnico-Raciais. Personagens como Tia Nastácia, na obra 'Caçadas de Pedrinho', são analisados de forma crítica porque:",
+                image: null,
+                options: [
+                    "Foram precursores do movimento negro no Brasil e ensinaram as crianças a combater o racismo estrutural.",
+                    "Reproduzem estereótipos da 'pedagogia da exclusão', associando o negro à subserviência, à ignorância e a papéis subalternos.",
+                    "Demonstram a ampla ascensão social do negro após a abolição da escravatura no interior de São Paulo.",
+                    "Foram as únicas obras elogiadas pelas Diretrizes Curriculares Nacionais do Parecer 003/2004.",
+                    "Lobato criou a personagem exclusivamente para homenagear as divindades Iorubás."
+                ],
+                answer: 1,
+                reason: "Na Pedagogia da Exclusão, a literatura clássica muitas vezes fixou a imagem do negro em lugares de subalternidade, crendice e subserviência (o 'bom negro' domesticado), reforçando preconceitos nas crianças."
+            },
+            {
+                q: "14. A expressão 'Racismo Estrutural', amplamente desenvolvida pelo jurista Silvio Almeida e estudada nesta disciplina, refere-se ao fato de que o racismo:",
+                image: null,
+                options: [
+                    "É um problema isolado de indivíduos moralmente ruins que cometem crimes pontuais.",
+                    "Foi completamente erradicado pela Constituição Federal de 1988 e só existe em países segregacionistas.",
+                    "É um elemento intrínseco da organização política, econômica e jurídica da sociedade, baseando a formação das instituições brasileiras.",
+                    "Só ocorre no ambiente de trabalho estruturado por grandes corporações multinacionais.",
+                    "Afeta apenas os afrodescendentes que não conseguem concluir o ensino superior."
+                ],
+                answer: 2,
+                reason: "Racismo estrutural não se reduz a atos individuais de injúria. Ele significa que as engrenagens da sociedade (leis, economia, escolas) funcionam de um modo que privilegia sistematicamente brancos em detrimento de negros."
+            },
+            {
+                q: "15. Com relação às populações africanas traficadas para o Brasil, as principais correntes etnolinguísticas que moldaram as 'africanidades brasileiras' foram:",
+                image: null,
+                options: [
+                    "Os Celtas e os Eslavos.",
+                    "Os Astecas e os Incas.",
+                    "Os Iorubás (ou Nagôs) e os Bantus.",
+                    "Os Aborígenes e os Hindus.",
+                    "Os Saxões e os Mouros."
+                ],
+                answer: 2,
+                reason: "As matrizes Bantu e Iorubá formam a base fundamental da influência africana no Brasil, desde o candomblé/umbanda até o vocabulário (ex: caçula, quitanda, batuque) e culinária."
+            },
+            {
+                q: "16. Segundo as Diretrizes Curriculares Nacionais para a Educação das Relações Étnico-Raciais (CNE/CP 003/2004), o ensino nas escolas deve ser pautado pela:",
+                image: null,
+                options: [
+                    "Neutralidade científica absoluta, focando apenas na história dos vencedores europeus.",
+                    "Educação eurocêntrica como base civilizatória universal.",
+                    "Postura de enfrentamento ao racismo, buscando valorizar a história e cultura afro-brasileira como elemento formador da nação.",
+                    "Isenção dos professores diante de conflitos raciais, delegando a função à família.",
+                    "Negação de qualquer influência indígena, focando apenas nos afrodescendentes."
+                ],
+                answer: 2,
+                reason: "A escola tem o dever legal de adotar uma pedagogia antirracista, confrontando o racismo e ensinando a história a partir das perspectivas daqueles que foram invisibilizados."
+            },
+            {
+                q: "17.",
+                image: "Charge: Uma sala de aula com alunos diversos. A professora diz: 'Hoje vamos estudar a História do Brasil. O Brasil foi descoberto em 1500 por Cabral, e os negros vieram como escravos que só sofriam na senzala'. Um aluno negro levanta a mão com expressão triste.",
+                options: [
+                    "A charge ilustra positivamente o currículo das escolas modernas após a promulgação da Lei 10.639.",
+                    "A charge critica a visão eurocêntrica e redutora do negro na história do Brasil, mostrando-o apenas no papel de escravizado e vítima passiva.",
+                    "O autor recomenda que a história da escravidão não seja mais ensinada nas escolas para não entristecer os alunos.",
+                    "A imagem mostra que os africanos vieram espontaneamente em busca de emprego colonial.",
+                    "A charge evidencia que o descobrimento de 1500 é o único marco importante da nossa formação."
+                ],
+                answer: 1,
+                reason: "A charge critica o ensino tradicional (Pedagogia da Exclusão) que apaga a rica história africana pré-colonial, as resistências e as revoltas negras (como os Quilombos), reduzindo a existência negra apenas ao sofrimento escravo."
+            },
+            {
+                q: "18. O Estatuto da Igualdade Racial, sancionado pela Lei nº 12.288/2010, tem como objetivo principal:",
+                image: null,
+                options: [
+                    "Criar penas mais severas para crimes de trânsito em comunidades carentes.",
+                    "Tornar o casamento interracial proibido no território nacional.",
+                    "Garantir à população negra a efetivação da igualdade de oportunidades, o combate à discriminação e demais formas de intolerância étnica.",
+                    "Excluir os indígenas dos direitos constitucionais relativos à saúde básica.",
+                    "Limitar o acesso da população branca aos cargos de liderança no serviço público."
+                ],
+                answer: 2,
+                reason: "O Estatuto é o marco jurídico que consolida a promoção de ações afirmativas, saúde da população negra, fomento à cultura, direito à moradia, terra e liberdade religiosa para comunidades de matriz africana."
+            },
+            {
+                q: "19. Leia as assertivas sobre os reflexos do racismo no Brasil e indique a opção correta.\nI. O racismo brasileiro difere do norte-americano porque aqui operou historicamente pelo preconceito 'de marca' (aparência, cor da pele) e não só pelo 'de origem' (ancestralidade).\nII. No Brasil, o racismo foi invisibilizado pela ideologia de que somos um país miscigenado, o que dificulta o combate às suas práticas.\nIII. As Ações Afirmativas são privilégios criados para facilitar a vida do negro que não quer estudar.",
+                image: null,
+                options: [
+                    "Apenas I está correta.",
+                    "Apenas I e II estão corretas.",
+                    "Apenas II e III estão corretas.",
+                    "I, II e III estão corretas.",
+                    "Apenas II está correta."
+                ],
+                answer: 1,
+                reason: "A assertiva III é o senso comum racista. Ações afirmativas são ferramentas provisórias de equidade social e reparação histórica. A I cita a clássica teoria de Oracy Nogueira (preconceito de marca vs origem)."
+            },
+            {
+                q: "20. O termo 'Racismo Institucional' refere-se especificamente a:",
+                image: null,
+                options: [
+                    "Ataques com xingamentos e palavras de baixo calão entre duas pessoas na rua.",
+                    "Normas e práticas rotineiras não declaradas de instituições (escolas, empresas, polícias) que colocam grupos raciais em desvantagem sistemática.",
+                    "Preconceito existente exclusivamente dentro de hospitais psiquiátricos e asilos.",
+                    "Uma política do Ministério Público de acusar apenas pessoas brancas por evasão fiscal.",
+                    "Toda e qualquer forma de piada preconceituosa postada em redes sociais pessoais."
+                ],
+                answer: 1,
+                reason: "Diferente da injúria (indivíduo x indivíduo), o racismo institucional ocorre quando os processos e rotinas de uma organização acabam por discriminar ou marginalizar silenciosamente minorias."
+            },
+            {
+                q: "21. Historicamente, Nina Rodrigues foi um importante médico e intelectual brasileiro do início do século XX, frequentemente citado nos estudos sobre afrodescendência porque:",
+                image: null,
+                options: [
+                    "Foi o primeiro presidente negro do Brasil a abolir a escravidão formalmente.",
+                    "Defendeu ardorosamente o sistema de cotas nas universidades do império.",
+                    "Aplicou as teorias do determinismo biológico e da criminologia de Lombroso, acreditando que a raça negra era biologicamente inferior e propensa ao crime.",
+                    "Lutou pela aprovação da Lei 10.639 na fundação da República.",
+                    "Escreveu 'Casa-Grande & Senzala', fundando o Mito da Democracia Racial."
+                ],
+                answer: 2,
+                reason: "Nina Rodrigues é o maior expoente do racismo 'científico' no Brasil, utilizando a medicina legal da época para embasar teorias de que africanos e mestiços eram naturalmente degenerados."
+            },
+            {
+                q: "22. Qual alternativa melhor expressa o conceito de \"Ações Afirmativas\"?",
+                image: null,
+                options: [
+                    "Políticas de segregação que impedem o convívio entre diferentes raças no ambiente escolar.",
+                    "Leis penais que instituem a pena de morte para crimes de ódio na internet.",
+                    "Medidas públicas ou privadas criadas para garantir a isonomia material, compensando desvantagens históricas sofridas por grupos discriminados.",
+                    "O perdão de dívidas bancárias concedido anualmente pelo governo aos descendentes de quilombolas.",
+                    "Substituição de todos os empregados brancos por negros nas estatais."
+                ],
+                answer: 2,
+                reason: "As ações afirmativas são mecanismos reparatórios e de promoção de equidade, buscando garantir na prática a igualdade que já é assegurada na teoria."
+            },
+            {
+                q: "23. Uma das grandes dificuldades de se combater o racismo no Brasil, em contraposição a países como a África do Sul sob o Apartheid, reside no fato de que:",
+                image: null,
+                options: [
+                    "O racismo brasileiro sempre esteve respaldado em leis constitucionais severas de segregação espacial (ônibus e banheiros separados).",
+                    "A ausência de leis segregacionistas e o discurso da miscigenação camuflaram o racismo no Brasil, tornando-o velado e não declarado.",
+                    "Os negros nunca desejaram ocupar cargos políticos no Brasil.",
+                    "A igualdade social no Brasil foi plenamente alcançada na década de 1950, tornando o debate obsoleto.",
+                    "Não existiram escravos no sul do Brasil, o que confunde as estatísticas nacionais."
+                ],
+                answer: 1,
+                reason: "A 'cordialidade' aparente e a inexistência de leis do tipo 'Jim Crow' fizeram o brasileiro acreditar no Mito da Democracia Racial, dificultando a denúncia do racismo silencioso."
+            },
+            {
+                q: "24.",
+                image: "Charge: Um homem negro de terno tenta entrar em um prédio corporativo sofisticado e é parado por um guarda branco que lhe estende as chaves do carro dizendo: 'Estaciona lá nos fundos, garoto'.",
+                options: [
+                    "A charge faz humor com as diferentes profissões do Brasil, sem viés racial.",
+                    "O guarda apenas está sendo solícito e ajudando o colega.",
+                    "A charge evidencia o racismo estrutural/institucional que atrela mecanicamente a imagem do homem negro a funções subalternas, ignorando seu status ou vestimenta.",
+                    "Demonstra-se a eficiência dos estacionamentos corporativos contemporâneos.",
+                    "Critica-se o fato de homens negros não poderem ter automóveis luxuosos."
+                ],
+                answer: 2,
+                reason: "Esse é um preconceito de 'marca' (cor da pele). Mesmo com os signos de riqueza (terno), o estigma racial faz com que a sociedade o enxergue primeiramente apenas no papel de servidão."
+            },
+            {
+                q: "25. Acerca das trajetórias da história do conhecimento e da ciência sobre etnias, avalie as afirmativas:\nI. A eugenia foi um movimento científico que pregava o 'melhoramento' genético da população humana, influenciando o projeto de branqueamento brasileiro.\nII. As Leis de Cotas raciais baseiam-se nos princípios eugênicos para purificar a universidade.\nIII. A miscigenação, no início da República, era vista pela elite intelectual como sinônimo de degeneração nacional.",
+                image: null,
+                options: [
+                    "I, II e III.",
+                    "I e III apenas.",
+                    "II e III apenas.",
+                    "I apenas.",
+                    "III apenas."
+                ],
+                answer: 1,
+                reason: "A afirmativa II é absurda. As cotas baseiam-se em reparação social, inclusão e diversidade. A Eugenia, por outro lado, foi o motor científico racista que baseou o branqueamento e atrocidades como o nazismo."
+            },
+            {
+                q: "26. As religiões de matriz africana, como o Candomblé e a Umbanda, frequentemente sofrem ataques que depredam seus terreiros. O nome técnico dado à aversão, desrespeito ou perseguição a religiões de matriz africana com base em racismo é:",
+                image: null,
+                options: [
+                    "Ateísmo estrutural.",
+                    "Ecumenismo radical.",
+                    "Intolerância religiosa (ou racismo religioso).",
+                    "Teologia da libertação excludente.",
+                    "Sincretismo impositivo."
+                ],
+                answer: 2,
+                reason: "O racismo religioso reflete o cruzamento do preconceito de raça com a perseguição à fé trazida pelos escravizados. O Estatuto da Igualdade Racial garante a proteção a esses cultos."
+            },
+            {
+                q: "27. No contexto jurídico-criminal do combate ao preconceito (Lei 7.716/89 e alterações do STF), diferenciam-se historicamente os crimes de Racismo e Injúria Racial. Após recentes decisões do STF e leis aprovadas (ex: Lei 14.532/2023), como a Injúria Racial passou a ser tratada?",
+                image: null,
+                options: [
+                    "Como um crime contra a honra simples, sujeito apenas a prestação de cestas básicas.",
+                    "Como uma contravenção penal de menor potencial ofensivo, prescritível em 6 meses.",
+                    "Foi equiparada ao crime de racismo, tornando-se, portanto, inafiançável e imprescritível.",
+                    "Deixou de ser crime no Brasil por violar a liberdade de expressão.",
+                    "Depende sempre do perdão formal da vítima em cartório civil."
+                ],
+                answer: 2,
+                reason: "Essa é uma atualização jurídica fundamental. O STF decidiu, e posteriormente a lei ratificou, que a injúria racial (ofender a honra de alguém usando elementos de cor/raça) constitui uma espécie do gênero racismo, sendo inafiançável e imprescritível."
+            },
+            {
+                q: "28. 'A liberdade para os escravos no 13 de maio de 1888 foi a liberdade de morrer de fome.' Essa frase clássica do movimento negro critica o processo abolicionista brasileiro porque:",
+                image: null,
+                options: [
+                    "A abolição não existiu, sendo apenas uma invenção da monarquia portuguesa.",
+                    "Os ex-escravizados não receberam nenhum tipo de indenização, terras (reforma agrária), educação ou inclusão no mercado de trabalho, sendo marginalizados nas cidades.",
+                    "As indústrias da época só podiam pagar os negros com moedas de ouro que não circulavam nas ruas.",
+                    "O movimento negro preferia continuar na escravidão sob a tutela do Estado.",
+                    "A Princesa Isabel ordenou o fuzilamento imediato de todos os que deixaram as fazendas."
+                ],
+                answer: 1,
+                reason: "A abolição brasileira foi meramente jurídica. Diferente da imigração europeia (que recebeu terras e subsídios), os ex-escravizados foram abandonados à própria sorte nas ruas, formando as primeiras favelas."
+            },
+            {
+                q: "29. Sobre a adoção da História e Cultura Afro-Brasileira nas escolas (LDB), a lei orienta que:",
+                image: null,
+                options: [
+                    "Os conteúdos devem ser ministrados em uma matéria isolada, separada das demais, para evitar conflitos.",
+                    "Os conteúdos devem abranger o estudo da história da África, a luta dos negros no Brasil, e a sua contribuição nas áreas social, econômica e política ao longo da história, inseridos transversalmente em especial nas áreas de Educação Artística, Literatura e História.",
+                    "A história deve focar exclusivamente nos períodos em que o negro foi escravizado, omitindo a África pré-colonial.",
+                    "A obrigatoriedade vale apenas para alunos auto-declarados pretos ou pardos nas escolas federais.",
+                    "As provas de história deixam de ser obrigatórias no ensino médio."
+                ],
+                answer: 1,
+                reason: "É o que dispõe o §1º e §2º do Art. 26-A da LDB (alterada pela 10.639). O conteúdo deve ser interdisciplinar e não restrito à narrativa de escravidão, resgatando a cultura e a resistência negra."
+            },
+            {
+                q: "30. A quem se atribui a ideia central e original de que o Brasil viveria sob uma 'Democracia Racial', mascarando o preconceito por trás do enaltecimento da miscigenação em obras como Casa-Grande & Senzala?",
+                image: null,
+                options: [
+                    "Florestan Fernandes.",
+                    "Machado de Assis.",
+                    "Gilberto Freyre.",
+                    "Nina Rodrigues.",
+                    "Joaquim Nabuco."
+                ],
+                answer: 2,
+                reason: "Gilberto Freyre é o autor de Casa-Grande & Senzala (1933). Seu trabalho foi essencial para romper com o racismo científico (eugenia), porém romantizou as relações da colonização, criando a ilusão da Democracia Racial."
+            },
+            {
+                q: "31.",
+                image: "Gráfico de 'Pizza': Composição de Representantes Políticos Eleitos no Brasil. Mulheres Negras: 2%. Homens Negros: 18%. Mulheres Brancas: 15%. Homens Brancos: 65%.",
+                options: [
+                    "O gráfico prova que homens brancos são eleitos apenas por falta de candidatas mulheres no Brasil.",
+                    "O gráfico reflete a exclusão política e o sub-representacionismo da população negra, especialmente de mulheres negras, nas esferas de poder do Estado Brasileiro.",
+                    "Os dados indicam que o voto no Brasil segue critérios exclusivamente meritocráticos, sem influências raciais na campanha.",
+                    "As mulheres negras não participam de eleições por escolha própria.",
+                    "O gráfico comprova o sucesso das ações afirmativas eleitorais implementadas na década de 1990."
+                ],
+                answer: 1,
+                reason: "As estatísticas de poder e liderança no Brasil contrastam fortemente com a demografia da população (onde negros são + de 50%). Isso é prova do racismo estrutural operando como barreira de acesso ao poder."
+            },
+            {
+                q: "32. Quando discutimos a construção da Identidade da Criança Negra no Brasil, diversos estudiosos da disciplina afirmam que o processo de escolarização infantil pode ser traumático. Isso ocorre predominantemente porque:",
+                image: null,
+                options: [
+                    "A criança negra se recusa biologicamente a aprender em salas brancas.",
+                    "As escolas públicas possuem mensalidades muito elevadas.",
+                    "Faltam referenciais e heróis negros na literatura infantil, e os traços afrodescendentes (como o cabelo crespo) frequentemente são alvo de piadas e estigmas estéticos não coibidos pela escola.",
+                    "A merenda escolar não respeita as dietas das religiões africanas.",
+                    "O aprendizado de matemática exige conhecimentos europeus que são incompatíveis com o cérebro africano."
+                ],
+                answer: 2,
+                reason: "A 'pedagogia da exclusão' engloba o sofrimento psicológico de crianças negras em escolas onde a estética afro (cabelo, nariz) é negativada, e os padrões de beleza e heróis nos livros são todos eurocêntricos."
+            },
+            {
+                q: "33. Assinale a alternativa que define corretamente as Comunidades Quilombolas:",
+                image: null,
+                options: [
+                    "Favelas urbanas recém-criadas na periferia das metrópoles para abrigar operários.",
+                    "Tribos exclusivamente indígenas isoladas na Amazônia Legal.",
+                    "Grupos étnico-raciais com presunção de ancestralidade negra relacionada à resistência à opressão histórica, detentores de território próprio essencial à sua cultura.",
+                    "Grupos de imigrantes europeus que se isolaram no sul do Brasil fugindo das guerras mundiais.",
+                    "Partidos políticos fundados com o objetivo de instalar uma monarquia negra no Brasil."
+                ],
+                answer: 2,
+                reason: "Os Quilombos são símbolos da resistência negra (ex: Palmares). Hoje, as comunidades remanescentes quilombolas têm direito constitucional (Art. 68 do ADCT) à titulação de suas terras tradicionais."
+            },
+            {
+                q: "34. Em meados do Século XX, com o patrocínio da UNESCO, importantes pesquisas sociológicas foram realizadas no Brasil para entender nossas relações raciais. Um grande sociólogo brasileiro liderou a chamada 'Escola Paulista de Sociologia', desmascarando e implodindo o 'Mito da Democracia Racial'. Quem foi este autor?",
+                image: null,
+                options: [
+                    "Sérgio Buarque de Holanda.",
+                    "Florestan Fernandes.",
+                    "Darcy Ribeiro.",
+                    "Celso Furtado.",
+                    "Caio Prado Júnior."
+                ],
+                answer: 1,
+                reason: "Florestan Fernandes (autor de 'A Integração do Negro na Sociedade de Classes') e seus orientandos (como Octavio Ianni) provaram cientificamente, através das pesquisas da UNESCO, que a democracia racial era um mito e o Brasil era estruturalmente racista."
+            },
+            {
+                q: "35. Uma aluna de Direito argumenta que as políticas de Cotas nas Universidades ferem o Artigo 5º da CF/88, que dita que 'todos são iguais perante a lei'. A resposta jurídica mais adequada do professor, embasada na disciplina e no STF (ADPF 186), seria:",
+                image: null,
+                options: [
+                    "A aluna está correta. A lei das cotas é flagrantemente inconstitucional e só é mantida por populismo político provisório.",
+                    "O artigo 5º da CF/88 prevê a igualdade 'formal' (no papel). As cotas buscam a igualdade 'material', intervindo para nivelar condições de grupos marginalizados historicamente. O STF julgou as cotas perfeitamente constitucionais.",
+                    "As cotas existem porque os negros foram considerados legalmente menos capazes pelo Ministério da Educação, o que revoga parte do artigo 5º.",
+                    "A Constituição Brasileira não prevê igualdade racial, apenas igualdade de gênero.",
+                    "O STF julgou as cotas inconstitucionais em 2012, mas a ONU forçou o Brasil a adotá-las como tratado internacional."
+                ],
+                answer: 1,
+                reason: "O STF validou o sistema de cotas (ADPF 186/2012) usando o argumento da igualdade material e da justiça distributiva, afirmando ser papel do Estado promover ativamente a reparação histórica."
+            },
+            {
+                q: "36.",
+                image: "Charge: Uma mulher branca e uma mulher negra grávidas em um hospital. A mulher branca tem um enfermeiro ao lado medindo sua pressão, oferecendo água e sorrindo. A mulher negra está sozinha, suando de dor, ignorada pelos médicos no corredor.",
+                options: [
+                    "Critica a falta generalizada de leitos hospitalares durante as pandemias recentes.",
+                    "Demonstra os impactos do racismo institucional e obstétrico na saúde pública, onde estatisticamente mulheres negras recebem menos anestesia e atenção médica por preconceitos enraizados de que 'suportam mais a dor'.",
+                    "A imagem comprova que mulheres negras preferem partos naturais sem assistência hospitalar por questões culturais trazidas da África.",
+                    "Ilustra que o sistema de saúde brasileiro não aceita pacientes brancos do setor privado.",
+                    "Nenhuma das anteriores; a charge foca apenas na crise econômica dos médicos."
+                ],
+                answer: 1,
+                reason: "Violência obstétrica e desigualdade na saúde são temas da matéria. Dados do Ministério da Saúde provam que o racismo institucional faz com que mulheres negras recebam menos anestesia e pré-natal de qualidade do que as brancas."
+            },
+            {
+                q: "37. Leia as assertivas sobre o Estatuto da Criança e do Adolescente (ECA) em intersecção com a questão racial:\nI. O ECA proíbe a adoção de crianças negras por pais brancos estrangeiros.\nII. Em virtude do racismo estrutural, a grande maioria dos adolescentes internados no sistema socioeducativo e das crianças nas filas de abrigos à espera de adoção é negra.\nIII. A legislação exige respeito à identidade cultural, mas a prática cotidiana revela a seletividade e criminalização da juventude negra.\nEstão corretas:",
+                image: null,
+                options: [
+                    "Apenas I.",
+                    "Apenas II e III.",
+                    "Apenas I e III.",
+                    "Apenas III.",
+                    "I, II e III."
+                ],
+                answer: 1,
+                reason: "O ECA obviamente não proíbe a adoção inter-racial. Contudo, dados do CNJ provam que os pretendentes a pais preferem crianças brancas, enquanto as crianças em abrigos (e a juventude no sistema socioeducativo) são esmagadoramente negras."
+            },
+            {
+                q: "38. Com o 'Apagamento do passado negro', a elite brasileira da virada do século XX destruiu diversos documentos históricos sobre a escravidão. A quem é historicamente atribuída a polêmica ordem de queimar os registros de compra e venda de escravizados logo após a Abolição?",
+                image: null,
+                options: [
+                    "Princesa Isabel.",
+                    "Dom Pedro II.",
+                    "Rui Barbosa, então ministro da Fazenda.",
+                    "Getúlio Vargas.",
+                    "Zumbi dos Palmares."
+                ],
+                answer: 2,
+                reason: "Em 1890, Rui Barbosa mandou queimar documentos alfandegários do tráfico. Embora ele alegasse que era para 'apagar a mancha' da escravidão, o ato na prática impediu indenizações aos ex-escravizados e dificultou profundamente os estudos históricos e o mapeamento das origens."
+            },
+            {
+                q: "39. De acordo com os autores estudados na disciplina, a Educação Cidadã e Antirracista na escola depende da:",
+                image: null,
+                options: [
+                    "Manutenção dos currículos tradicionais europeus, deixando a luta racial para a vida adulta fora da escola.",
+                    "Comemoração exclusiva do dia 13 de Maio, eximindo Zumbi dos Palmares dos livros de história.",
+                    "Atuação consciente dos professores em desconstruir estereótipos de cor/raça, promovendo a autoestima das crianças negras e uma visão não folclorizada e sim política da cultura afro-brasileira.",
+                    "Expulsão imediata de qualquer aluno caucasiano pego pronunciando palavras de origem africana.",
+                    "Criação de turmas exclusivas para afrodescendentes nos moldes norte-americanos."
+                ],
+                answer: 2,
+                reason: "A escola é vista como o principal vetor da mudança. O docente deve aplicar as Diretrizes de 2004 para além de eventos pontuais, inserindo criticamente a história afro-brasileira no dia a dia da sala de aula e reforçando o orgulho e a identidade."
+            },
+            {
+                q: "40. Ao abordar a exclusão histórica, a expressão 'preconceito de marca', cunhada pelo sociólogo Oracy Nogueira, significa que no Brasil a discriminação:",
+                image: null,
+                options: [
+                    "Recai apenas contra certas marcas de roupas usadas por jovens da periferia.",
+                    "Baseia-se unicamente na origem ancestral, bastando ter 'uma gota de sangue' negro na árvore genealógica para ser discriminado, não importando a cor da pele.",
+                    "Atua predominantemente em razão dos traços físicos visíveis (cor da pele escura, cabelo crespo, formato do nariz), gerando níveis de discriminação proporcionais a essas 'marcas' fisionômicas.",
+                    "Dá-se devido à marcação a ferro quente usada na época colonial.",
+                    "É um mito sociológico e não ocorre na realidade de nenhuma das regiões brasileiras."
+                ],
+                answer: 2,
+                reason: "Oracy Nogueira diferenciou o racismo dos EUA ('de origem': se a família é negra, o branco-mestiço sofre racismo por herança) do Brasil ('de marca': a discriminação e as oportunidades variam conforme o quão visível é a negritude da pessoa)."
+            }
+        ];
+
+        let rightAnswers = 0;
+        let wrongAnswers = 0;
+        let answeredQuestions = 0;
+
+        function buildQuiz() {
+            const container = document.getElementById('quiz-box');
+            
+            questions.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                
+                // Texto da questão
+                const title = document.createElement('div');
+                title.className = 'question-text';
+                title.textContent = item.q;
+                card.appendChild(title);
+
+                // Renderiza Imagem/Charge se houver
+                if(item.image) {
+                    const imgBox = document.createElement('div');
+                    imgBox.className = 'image-placeholder';
+                    imgBox.textContent = item.image;
+                    card.appendChild(imgBox);
+                }
+
+                // Opções de resposta
+                const optsContainer = document.createElement('div');
+                optsContainer.className = 'options';
+
+                const feedbackArea = document.createElement('div');
+                feedbackArea.className = 'feedback';
+
+                item.options.forEach((optText, optIdx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'opt-btn';
+                    btn.innerHTML = `<strong>${String.fromCharCode(65 + optIdx)})</strong> ${optText}`;
+                    
+                    btn.onclick = () => {
+                        const allBtns = optsContainer.querySelectorAll('.opt-btn');
+                        allBtns.forEach(b => b.disabled = true);
+                        answeredQuestions++;
+                        document.getElementById('q-total').textContent = (40 - answeredQuestions);
+
+                        if(optIdx === item.answer) {
+                            btn.classList.add('correct');
+                            feedbackArea.classList.add('is-correct');
+                            feedbackArea.innerHTML = `<strong>✔️ ACERTOU!</strong><div class="explanation">${item.reason}</div>`;
+                            rightAnswers++;
+                            document.getElementById('q-correct').textContent = rightAnswers;
+                        } else {
+                            btn.classList.add('wrong');
+                            allBtns[item.answer].classList.add('correct');
+                            feedbackArea.classList.add('is-wrong');
+                            feedbackArea.innerHTML = `<strong>❌ ERROU!</strong> A alternativa correta está destacada em verde.<div class="explanation">${item.reason}</div>`;
+                            wrongAnswers++;
+                            document.getElementById('q-wrong').textContent = wrongAnswers;
+                        }
+                        feedbackArea.style.display = 'block';
+                    };
+                    
+                    optsContainer.appendChild(btn);
+                });
+
+                card.appendChild(optsContainer);
+                card.appendChild(feedbackArea);
+                container.appendChild(card);
+            });
+        }
+
+        window.onload = () => {
+            buildQuiz();
+        };
+    </script>
+</body>
+</html>
